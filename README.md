@@ -169,3 +169,21 @@ Se realizaron pruebas para comprobar el funcionamiento del formulario:
 
 ### Resultado
 Se implementó un formulario funcional con validaciones, controladores, selector de prioridad y fecha de entrega opcional. Los datos se preparan como un borrador temporal y se devuelven a la pantalla anterior.
+
+## Semana 5 Sesión 10
+
+### Implementación
+Se implementaron las operaciones HTTP para gestionar las tareas de TaskFlow:
+- POST: permite crear nuevas tareas desde el formulario.
+- PATCH: permite editar el título de una tarea desde la pantalla de detalle.
+- DELETE: permite eliminar tareas mediante un diálogo de confirmación.
+
+### Funcionalidades adicionales
+- Envío de datos mediante mapas JSON.
+- Uso de SnackBar para mostrar mensajes de éxito y error.
+- Diálogo de confirmación antes de eliminar una tarea.
+- Actualización de la lista después de cada operación.
+- Manejo de errores mediante bloques try/catch.
+
+### Consideración sobre JSONPlaceholder
+Se utilizó JSONPlaceholder como API de práctica. Este servicio simula las operaciones de escritura POST, PATCH y DELETE, pero no conserva los cambios realizados. Por lo tanto, las tareas creadas, editadas o eliminadas no permanecen guardadas después de realizar una nueva consulta al servidor.
