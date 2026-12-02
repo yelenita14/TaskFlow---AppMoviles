@@ -25,6 +25,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
 
   String? _priority;
   DateTime? _dueDate;
+  bool _isSubmitting = false;
 
   @override
   void dispose() {
@@ -54,7 +55,11 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
 
   // Validar y preparar la tarea
   void _submit() {
+    if (_isSubmitting) return;
     if (!_formKey.currentState!.validate()) return;
+    setState(() {
+      _isSubmitting = true;
+    });
 
     final draft = TaskDraft(
       _title.text.trim(),
@@ -192,9 +197,9 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
 
             // Guardar
             FilledButton.icon(
-              onPressed: _submit,
+              onPressed: _isSubmitting ? null : _submit,
               icon: const Icon(Icons.save),
-              label: const Text('Guardar tarea'),
+              label: Text(_isSubmitting ? 'Guardando...' : 'Guardar tarea'),
             ),
           ],
         ),
