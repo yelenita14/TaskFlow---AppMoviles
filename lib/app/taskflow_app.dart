@@ -1,14 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/app_theme.dart';
 import '../features/tasks/presentation/task_detail_screen.dart';
 import '../features/tasks/presentation/task_list_screen.dart';
 import '../features/tasks/presentation/task_form_screen.dart';
+import '../core/settings_screen.dart';
+import '../core/user_preferences.dart';
 
 final GoRouter appRouter = GoRouter(
   routes: [
     GoRoute(path: '/', builder: (context, state) => const TaskListScreen()),
+    GoRoute(
+      path: '/settings',
+      builder: (context, state) => SettingsScreen(
+        preferences: UserPreferences(SharedPreferencesAsync()),
+      ),
+    ),
     GoRoute(
       path: '/task/:id',
       builder: (context, state) {
