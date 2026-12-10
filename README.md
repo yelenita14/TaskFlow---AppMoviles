@@ -303,8 +303,8 @@ Las siguientes capturas permiten observar las principales funcionalidades de Tas
 ### Lista de tareas
 [Lista de tareas](docs/capturas/lista.png)
 ### Detalle de una tarea
-![Detalle de una tarea](docs/capturas/detalle.png)
+[Detalle de una tarea](docs/capturas/detalle.png)
 ### Formulario de tareas
-![Formulario de tareas](docs/capturas/formulario.png)
+[Formulario de tareas](docs/capturas/formulario.png)
 ### Manejo de errores
-![Manejo de errores](docs/capturas/error.png)
+[Manejo de errores](docs/capturas/error.png)
