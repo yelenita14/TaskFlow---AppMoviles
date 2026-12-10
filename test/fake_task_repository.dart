@@ -12,11 +12,13 @@ class FakeTaskRepository implements TaskRepository {
     }
     return List.of(items);
   }
+
   @override
   void save(Task task) {
     final index = items.indexWhere((item) => item.id == task.id);
     if (index >= 0) items[index] = task;
   }
+
   @override
   Future<Task> createTask(
     String title,
@@ -34,9 +36,9 @@ class FakeTaskRepository implements TaskRepository {
     items.add(task);
     return task;
   }
+
   @override
   Future<void> updateTask(Task task) async => save(task);
   @override
-  Future<void> deleteTask(int id) async =>
-      items.removeWhere((t) => t.id == id);
+  Future<void> deleteTask(int id) async => items.removeWhere((t) => t.id == id);
 }

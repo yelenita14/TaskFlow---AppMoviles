@@ -136,9 +136,7 @@ Se desactivó la conexión a internet del emulador y se solicitó actualizar la 
 Se restableció la conexión a internet y se pulsó el botón Reintentar. La aplicación volvió a consultar el servidor y recuperó la lista de tareas sin necesidad de reiniciarla.
 
 ### Resultado obtenido
-
 TaskFlow diferencia correctamente los estados de carga, éxito, vacío y error. Además, permite actualizar y recuperar la información mediante los botones correspondientes, conservando la navegación entre la lista y el detalle de las tareas.
-
 
 ## Semana 5 Sesión 9
 
@@ -187,3 +185,157 @@ Se implementaron las operaciones HTTP para gestionar las tareas de TaskFlow:
 
 ### Consideración sobre JSONPlaceholder
 Se utilizó JSONPlaceholder como API de práctica. Este servicio simula las operaciones de escritura POST, PATCH y DELETE, pero no conserva los cambios realizados. Por lo tanto, las tareas creadas, editadas o eliminadas no permanecen guardadas después de realizar una nueva consulta al servidor.
+
+## Semana 8 Sesión 15
+## TaskFlow
+TaskFlow es una aplicación móvil desarrollada con Flutter que permite organizar actividades académicas, consultar tareas pendientes y administrar su estado.
+Problema: los estudiantes necesitan organizar sus actividades académicas y conocer cuáles están pendientes y cuáles han sido completadas.
+Usuario objetivo: estudiantes que necesitan planificar y administrar sus entregas y actividades semanales.
+
+## Requisitos
+Para instalar y ejecutar TaskFlow se necesita:
+- Flutter SDK.
+- Dart SDK (incluido con Flutter).
+- Android SDK.
+- Android Studio o Visual Studio Code.
+- Un emulador Android o un teléfono físico.
+- Conexión a Internet para consultar la API JSONPlaceholder.
+También es posible ejecutar la aplicación en Google Chrome si se utiliza Flutter Web.
+
+## Instalación
+1. Clonar el repositorio: git clone https://github.com/yelenita14/TaskFlow---AppMoviles.git
+2. Entrar en la carpeta del proyecto: cd TaskFlow---AppMoviles
+3. Instalar las dependencias: flutter pub get
+4. Ejecutar la aplicación: flutter run
+Para ejecutar en Chrome: flutter run -d chrome
+
+## Arquitectura
+TaskFlow utiliza una arquitectura organizada por responsabilidades, separando la interfaz, la lógica de presentación, el acceso a los datos y el servicio de comunicación con la API.
+Flujo principal:
+View → ViewModel → Repository → TaskApiService → API
+- View: contiene las pantallas y los componentes visuales que utiliza el usuario.
+- ViewModel: administra los estados, las operaciones y los datos que necesita la interfaz.
+- Repository: administra el acceso a los datos y permite separar la fuente local de la remota.
+- TaskApiService: realiza las solicitudes HTTP mediante Dio.
+- API: proporciona los datos de las tareas mediante JSONPlaceholder.
+
+### Estructura del proyecto
+lib/
+├── main.dart
+├── app/
+│   └── taskflow_app.dart
+├── core/
+│   ├── app_theme.dart
+│   ├── settings_screen.dart
+│   ├── task_failure.dart
+│   └── user_preferences.dart
+└── features/
+    └── tasks/
+        ├── data/
+        │   ├── local_task_repository.dart
+        │   ├── remote_task_repository.dart
+        │   ├── task_api_service.dart
+        │   └── task_repository.dart
+        ├── domain/
+        │   └── task.dart
+        └── presentation/
+            ├── tasks_view_model.dart
+            ├── task_detail_screen.dart
+            ├── task_form_screen.dart
+            ├── task_list_screen.dart
+            └── task_search_controls.dart
+test/
+├── fake_task_repository.dart
+├── tasks_view_model_test.dart
+├── task_model_test.dart
+└── task_widgets_test.dart
+
+### Descripción de los archivos principales
+Punto de entrada y aplicación
+- lib/main.dart: punto de entrada de la aplicación.
+- lib/app/taskflow_app.dart: configuración principal de TaskFlow y navegación.
+
+Presentación
+- lib/features/tasks/presentation/task_list_screen.dart: muestra la lista de tareas.
+- lib/features/tasks/presentation/task_detail_screen.dart: presenta el detalle de una tarea.
+- lib/features/tasks/presentation/task_form_screen.dart: permite crear y editar tareas.
+- lib/features/tasks/presentation/tasks_view_model.dart: administra el estado y las operaciones de las tareas.
+- lib/features/tasks/presentation/task_search_controls.dart: contiene los controles de búsqueda y filtrado.
+
+Datos y dominio
+- lib/features/tasks/domain/task.dart: define el modelo de datos Task.
+- lib/features/tasks/data/task_repository.dart: define el contrato del repositorio.
+- lib/features/tasks/data/remote_task_repository.dart: administra el acceso a los datos remotos.
+- lib/features/tasks/data/local_task_repository.dart: implementa el repositorio de datos locales.
+- lib/features/tasks/data/task_api_service.dart: realiza las solicitudes a la API.
+
+Configuración general
+- lib/core/app_theme.dart: configuración del tema visual.
+- lib/core/settings_screen.dart: pantalla de preferencias.
+- lib/core/user_preferences.dart: administración de preferencias.
+- lib/core/task_failure.dart: manejo de errores relacionados con las tareas.
+
+## API y limitaciones
+### API utilizada
+TaskFlow utiliza JSONPlaceholder como servicio REST de práctica.
+- URL base: https://jsonplaceholder.typicode.com
+- Recurso principal: /todos
+- Usuario de prueba: userId=2
+- Consulta principal: GET /todos?userId=2
+
+### Endpoints utilizados
+| Método HTTP | Endpoint        | Operación             |
+|-------------|-----------------|-----------------------|
+| GET         | /todos?userId=2 |Consultar tareas       |
+| POST        | /todos          | Simular creación      |
+| PATCH       | /todos/:id`     | Simular actualización |
+| DELETE      | /todos/:id`     | Simular eliminación   |
+
+### Campos recibidos de la API
+- userId: identificador del usuario.
+- id: identificador de la tarea.
+- title: título de la tarea.
+- completed: estado de finalización.
+El modelo Task adapta los datos recibidos y utiliza los atributos adicionales de la aplicación, como descripción y prioridad.
+
+### Limitaciones
+JSONPlaceholder es una API de pruebas. Las operaciones POST, PATCH y DELETE devuelven respuestas simuladas, pero no guardan permanentemente los cambios en el servidor.
+Por esta razón:
+- Las tareas creadas no permanecen después de una nueva consulta.
+- Las modificaciones no se conservan en el servidor.
+- Las eliminaciones no son permanentes.
+- El estado de las tareas modificado en memoria puede perderse al reiniciar o volver a consultar la API.
+
+## Pruebas
+Para verificar el funcionamiento y la calidad del código se utilizan los siguientes comandos:
+### Formatear código
+dart format lib test
+### Analizar el proyecto
+flutter analyze
+### Ejecutar pruebas automatizadas
+flutter test
+### Archivos de pruebas
+- test/task_model_test.dart: comprueba el modelo de datos.
+- test/tasks_view_model_test.dart: comprueba la lógica y los estados del ViewModel.
+- test/task_widgets_test.dart: comprueba el comportamiento de los componentes visuales.
+- test/fake_task_repository.dart: proporciona un repositorio simulado para realizar pruebas.
+### Resultados de verificación
+En la revisión de la sesión 15 se comprobó lo siguiente:
+- La aplicación inicia y consulta correctamente la API.
+- La lista y el detalle muestran la tarea correspondiente.
+- Las operaciones de creación, edición y eliminación funcionan.
+- El sistema permite reintentar una consulta después de un error.
+- La búsqueda, los filtros y las preferencias funcionan.
+- flutter analyze finaliza sin problemas.
+- flutter test finaliza con todas las pruebas aprobadas.
+
+## Capturas
+Las siguientes capturas permiten observar las principales funcionalidades de TaskFlow.
+### Lista de tareas
+[Lista de tareas](docs/capturas/lista.png)
+### Detalle de una tarea
+![Detalle de una tarea](docs/capturas/detalle.png)
+### Formulario de tareas
+![Formulario de tareas](docs/capturas/formulario.png)
+### Manejo de errores
+![Manejo de errores](docs/capturas/error.png)
