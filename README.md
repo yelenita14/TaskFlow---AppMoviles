@@ -257,8 +257,8 @@ TaskFlow utiliza JSONPlaceholder como servicio REST de práctica.
 |-------------|-----------------|-----------------------|
 | GET         | /todos?userId=2 |Consultar tareas       |
 | POST        | /todos          | Simular creación      |
-| PATCH       | /todos/:id`     | Simular actualización |
-| DELETE      | /todos/:id`     | Simular eliminación   |
+| PATCH       | /todos/:id      | Simular actualización |
+| DELETE      | /todos/:id      | Simular eliminación   |
 
 ### Campos recibidos de la API
 - userId: identificador del usuario.
