@@ -219,37 +219,6 @@ View → ViewModel → Repository → TaskApiService → API
 - TaskApiService: realiza las solicitudes HTTP mediante Dio.
 - API: proporciona los datos de las tareas mediante JSONPlaceholder.
 
-### Estructura del proyecto
-lib/
-├── main.dart
-├── app/
-│   └── taskflow_app.dart
-├── core/
-│   ├── app_theme.dart
-│   ├── settings_screen.dart
-│   ├── task_failure.dart
-│   └── user_preferences.dart
-└── features/
-    └── tasks/
-        ├── data/
-        │   ├── local_task_repository.dart
-        │   ├── remote_task_repository.dart
-        │   ├── task_api_service.dart
-        │   └── task_repository.dart
-        ├── domain/
-        │   └── task.dart
-        └── presentation/
-            ├── tasks_view_model.dart
-            ├── task_detail_screen.dart
-            ├── task_form_screen.dart
-            ├── task_list_screen.dart
-            └── task_search_controls.dart
-test/
-├── fake_task_repository.dart
-├── tasks_view_model_test.dart
-├── task_model_test.dart
-└── task_widgets_test.dart
-
 ### Descripción de los archivos principales
 Punto de entrada y aplicación
 - lib/main.dart: punto de entrada de la aplicación.
